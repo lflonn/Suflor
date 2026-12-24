@@ -36,9 +36,10 @@ The app looks for a new version on GitHub when it opens and every 6 hours while 
 
 | Choice | Effect |
 |---|---|
-| **Yeni sürüm çıkınca sor** (default) | Asks first. After **Güncelle** the app closes, is updated and opens again. It never asks while it is listening; the question waits for **Durdur**. |
+| **Yeni sürüm çıkınca sor** (default) | Asks first. After **Güncelle** the app closes, is updated and opens again. It never asks while it is listening; the question waits for **Durdur**. **Ertele** (Postpone) puts the question off for a day. |
 | **Sormadan indir, sonraki açılışta kur** | Downloads in the background and installs the next time the app is opened |
-| **Kendiliğinden denetleme** | Never contacts GitHub by itself; **Şimdi denetle** (Check now) still works |
+
+Checking cannot be turned off. **Şimdi denetle** (Check now) looks at once, also after the question was postponed.
 
 Your settings, transcripts, terms, `hazir.py`, `cumleler.py` and `sozluk.py` are kept. The downloaded file is compared with the checksum published next to it before it is installed. Version 1.0.0 cannot update itself: open the new `Suflor.exe` and press **Onar**.
 
