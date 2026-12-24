@@ -1,0 +1,32 @@
+Suflör
+
+Copyright (c) 2026 lflonn. All rights reserved.
+
+1. You may install and use this software free of charge on your own computers
+   and on computers of the organization you work for, including at work.
+
+2. You may change the files that are meant to be edited by users
+   (`app/hazir.py`, `app/cumleler.py`, `app/sozluk.py` and your own term list)
+   for your own use.
+
+3. You may not do the following without written permission from the copyright
+   holder: distribute, publish, sell, rent or sublicense this software or
+   copies of it; change any other part of it; or decompile, disassemble or
+   otherwise try to obtain its source code, except where the law gives you
+   that right and it cannot be excluded by agreement.
+
+4. These rights end if you break these terms. All rights that are not granted
+   here are reserved.
+
+"This software" means the code written for this project. It does not mean the
+third-party models and libraries that the setup downloads onto your computer or
+that are contained in it; each of those keeps its own license, listed in
+THIRD-PARTY-NOTICES.md, and nothing here limits your rights in them.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
