@@ -17,14 +17,14 @@ The interface is in Turkish. Button names are given below as they appear, with t
 | System | Windows 10 or 11, 64-bit. Tested on Windows 11. |
 | Python | 3.14 (64-bit). The setup offers to install it if it is missing. |
 | Memory | About 3.4 GB RAM on the CPU |
-| Graphics card | Optional. With an NVIDIA card, speech recognition (except Turkish), translation and suggestions run on it and use about 3 GB of its memory. Without one, or if the card fails, the app runs on the CPU. |
+| Graphics card | Optional. With an NVIDIA card, speech recognition (except Turkish), translation and suggestions run on it and use about 3 GB of its memory. Without one, or if the card fails, the app runs on the CPU. Nothing for the card is downloaded unless there is one that can be used (Maxwell or newer, driver for CUDA 12). |
 | Speaker names | From the live caption panel of the Teams desktop app. Without it speakers are told apart by voice and numbered. |
 | Not supported | macOS, Linux; AMD and Intel graphics acceleration |
 
 ## Setup
 
 1. Download `Suflor.exe` from [Releases](https://github.com/lflonn/Suflor/releases/latest) and open it. The file is not signed, so Windows may show a warning: choose **More info > Run anyway**.
-2. Choose a folder and press **Kur** (Install). It downloads about 5.8 GB and ends up using about 3 GB; 12 GB must be free during setup. With an NVIDIA card it downloads about 1.3 GB more. If it is interrupted, it continues where it stopped.
+2. Choose a folder and press **Kur** (Install). It downloads about 3 GB and uses about 3 GB on the disk; 5 GB must be free. With an NVIDIA card it downloads about 0.7 GB more and uses about 4 GB. If it is interrupted, it continues where it stopped.
 
 No administrator rights are needed. The app goes into the folder you chose, with a shortcut on the desktop and in the Start menu. To uninstall, delete the folder and the shortcuts.
 
@@ -55,16 +55,17 @@ Your settings, transcripts, terms, `hazir.py`, `cumleler.py` and `sozluk.py` are
 - If a reply needs a fact about you, its place is left as `___`.
 - Common meeting questions (introductions, questions so far, screen sharing, a suitable time) have ready replies in `app\hazir.py`, which you can change.
 - Click an earlier caption to see suggestions for it. You can scroll back through the last 100 captions.
-- **Otomatik öneri açık** (Automatic suggestions on) turns automatic suggestions off. **Cevap öner** (Suggest reply, Ctrl+Space) always works.
-- Each suggestion can be made shorter (**Kısalt**), politer (**Kibarlaştır**) or replaced (**Başka öner**).
-- Ready phrases that buy time (F1-F6) open at once. Change them in `app\cumleler.py`.
+- The switch **Otomatik öneri** (Automatic suggestions) turns automatic suggestions on and off. **Cevap öner** (Suggest reply, Ctrl+Space) always works.
+- Each suggestion can be made shorter (**Kısalt**), politer (**Kibarlaştır**) or replaced (**Başka öner**), in the list and while you are reading it in large type.
+- Ready phrases that buy time (F1-F6), such as **Biraz düşüneyim** (Let me think), open at once. Change them in `app\cumleler.py`.
 - An approximate pronunciation in Turkish letters is shown below the large English if Windows' English (US) voice is installed.
+- **Ayarlar > Altyazı > Yazı boyutu** (Settings > Captions > Font size) makes the captions and the large English bigger or smaller.
 - **Küçült** (Shrink) leaves a small window with only the last caption and the suggestions.
 - The four bars at the top left are green while listening, turn amber and move while speech is heard, and turn coral when there is a problem.
 
 ### Terms
 
-Press **+ Terim ekle** (Add term) to add names and terms that should be heard and translated correctly. They are stored in `terimler.txt`, one per line.
+Open **Ayarlar > Altyazı > Terimler > Düzenle** (Settings > Captions > Terms > Edit) to add names and terms that should be heard and translated correctly. They are stored in `terimler.txt`, one per line.
 
 | Written as | Effect |
 |---|---|
@@ -98,8 +99,9 @@ If Teams gives no name, or the sound comes from somewhere else, the app tells pe
 ### Troubleshooting
 
 - **No captions:** check *Settings > Devices > Speaker* in Teams and pick the same device from the audio output list in the app.
-- **Wrong language detected:** press **İngilizce** (English) or **Türkçe** (Turkish) at the top.
+- **Wrong language detected:** open the language menu at the top left, which shows what is heard, and pick **İngilizce** (English) or **Türkçe** (Turkish).
 - **To switch between the graphics card and the CPU:** pick **Ekran kartı** or **İşlemci** under **Ayarlar > Performans** (Settings > Performance). It takes a few seconds, captions continue meanwhile, and the choice is remembered. Suggestions are slower on the CPU. The environment variable `SUFLOR_ISLEMCI=1` forces the CPU.
+- **The graphics card cannot be picked:** the same tab says why. After adding a card, press **Etkinleştir** (Activate) there; it downloads about 0.65 GB while captions go on. After installing the NVIDIA driver, press **Yeniden denetle** (Check again). If a card is missing only for a while, the app uses it again when it is back.
 - **To reset the settings:** delete `ayarlar.json`.
 
 ## Limits
@@ -111,7 +113,7 @@ If Teams gives no name, or the sound comes from somewhere else, the app tells pe
 
 ## Privacy
 
-If the transcript is on, the text of the conversation and the speakers' names are written unencrypted to the `transkriptler` folder on this computer. Audio is never recorded. The voiceprints used to tell speakers apart stay in memory and are never written to disk. Suggestions and typed text stay in memory. The internet is used only for setup and updates. The update check reads the list of versions from GitHub and sends nothing about you or your conversations; it can be turned off. The app does not sign in to Teams or press any button in it; it only reads the caption panel on the screen.
+If the transcript is on, the text of the conversation and the speakers' names are written unencrypted to the `transkriptler` folder on this computer. Audio is never recorded. The voiceprints used to tell speakers apart stay in memory and are never written to disk. Suggestions and typed text stay in memory. The internet is used only for setup and updates. The update check reads the list of versions from GitHub and sends nothing about you or your conversations; it cannot be turned off. The app does not sign in to Teams or press any button in it; it only reads the caption panel on the screen.
 
 ## License
 
