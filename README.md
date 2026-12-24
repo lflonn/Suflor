@@ -36,8 +36,8 @@ The app looks for a new version on GitHub when it opens and every 6 hours while 
 
 | Choice | Effect |
 |---|---|
-| **Yeni sürüm çıkınca sor** (default) | Asks first. After **Güncelle** the app closes, is updated and opens again. It never asks while it is listening; the question waits for **Durdur**. **Ertele** (Postpone) puts the question off for a day. |
-| **Sormadan indir, sonraki açılışta kur** | Downloads in the background and installs the next time the app is opened |
+| **Bana sor** (Ask me, default) | Asks first. After **Güncelle** the app closes, is updated and opens again. It never asks while it is listening; the question waits for **Durdur**. **Ertele** (Postpone) puts the question off for a day. |
+| **Otomatik kur** (Install automatically) | Downloads in the background and installs the next time the app is opened |
 
 Checking cannot be turned off. **Şimdi denetle** (Check now) looks at once, also after the question was postponed.
 
@@ -76,8 +76,8 @@ About 320 network and network security terms are built in (`terimler-ag-guvenlig
 
 ### Transcript and summary
 
-- Speech is written to text files in the `transkriptler` folder with the time, the speaker, the Turkish and the original English. **Ayarlar > Transkriptler** (Settings > Transcripts) opens them in the app.
-- Your own words are recognised from the microphone and written as **Ben** (Me). The microphone opens with **Başlat** and closes with **Durdur** (Stop). **Muting yourself in Teams does not stop it.** Both options can be turned off under **Ayarlar**.
+- Speech is written to text files in the `transkriptler` folder with the time, the speaker, the Turkish and the original English. **Ayarlar > Transkript > Kayıtlı toplantılar** (Settings > Transcript > Saved meetings) opens them in the app.
+- Your own words are recognised from the microphone and written as **Ben** (Me). The microphone opens with **Başlat** and closes with **Durdur** (Stop). **Muting yourself in Teams does not stop it.** Both can be turned off under **Ayarlar > Transkript**.
 - **★ Önemli** (Important, F8) stars the last caption or the clicked one.
 - **Özetle** (Summarise) writes a summary after **Durdur**. Check it against the transcript: the small local model can skip or misunderstand things. Starred sentences are copied into the summary unchanged.
 - A headset is recommended. With speakers, the other side's voice is filtered out of the microphone, but your words can be incomplete when both sides talk at once.
@@ -99,7 +99,7 @@ If Teams gives no name, or the sound comes from somewhere else, the app tells pe
 
 - **No captions:** check *Settings > Devices > Speaker* in Teams and pick the same device from the audio output list in the app.
 - **Wrong language detected:** press **İngilizce** (English) or **Türkçe** (Turkish) at the top.
-- **To switch between the graphics card and the CPU:** pick **Ekran kartıyla çalış (GPU)** or **İşlemciyle çalış (CPU)** under **Ayarlar** (Settings). It takes a few seconds, captions continue meanwhile, and the choice is remembered. Suggestions are slower on the CPU. The environment variable `SUFLOR_ISLEMCI=1` forces the CPU.
+- **To switch between the graphics card and the CPU:** pick **Ekran kartı** or **İşlemci** under **Ayarlar > Performans** (Settings > Performance). It takes a few seconds, captions continue meanwhile, and the choice is remembered. Suggestions are slower on the CPU. The environment variable `SUFLOR_ISLEMCI=1` forces the CPU.
 - **To reset the settings:** delete `ayarlar.json`.
 
 ## Limits
