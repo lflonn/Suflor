@@ -55,7 +55,7 @@ The app looks for a new version on GitHub when it opens and every 6 hours while 
 
 | Choice | Effect |
 |---|---|
-| **Bana sor** (Ask me, default) | Asks first. After **Güncelle** the app closes, is updated and opens again. It never asks while it is listening; the question waits for **Durdur**. **Ertele** (Postpone) puts the question off for a day. |
+| **Bana sor** (Ask me, default) | Asks first. After **Güncelle** the app closes, is updated and opens again. It never asks while it is listening; the question waits for **Durdur**. **Ertele** (Postpone) puts the question off for a day, for 7 days at most. After that the app downloads the update by itself and installs it the next time it is opened. |
 | **Otomatik kur** (Install automatically) | Downloads in the background and installs the next time the app is opened |
 
 Checking cannot be turned off. **Şimdi denetle** (Check now) looks at once, also after the question was postponed.
@@ -78,6 +78,7 @@ Your settings, transcripts, terms, `hazir.py`, `cumleler.py` and `sozluk.py` are
 - Each suggestion can be made shorter (**Kısalt**), politer (**Kibarlaştır**) or replaced (**Başka öner**), in the list and while you are reading it in large type.
 - Ready phrases that buy time (F1-F6), such as **Biraz düşüneyim** (Let me think), open at once. Change them in `app\cumleler.py`.
 - An approximate pronunciation in Turkish letters is shown below the large English if Windows' English (US) voice is installed.
+- **Ayarlar > Performans > Altyazılar nasıl gelsin?** (Settings > Performance > How should captions arrive?) decides when a caption appears. **Performans** (Performance, default) writes it when the person pauses. **Anlık** (Instant) writes while the person is still speaking, in a dimmer colour, and corrects it when the sentence is over. Until then the text can change or be wrong. It uses more of the processor and the battery, and suggestions can come later.
 - **Ayarlar > Altyazı > Yazı boyutu** (Settings > Captions > Font size) makes the captions and the large English bigger or smaller.
 - **Küçült** (Shrink) leaves a small window with only the last caption and the suggestions.
 - The four bars at the top left are green while listening, turn amber and move while speech is heard, and turn coral when there is a problem.
@@ -126,7 +127,7 @@ If Teams gives no name, or the sound comes from somewhere else, the app tells pe
 ## Limits
 
 - It hears every sound the computer plays, not only Teams.
-- Continuous speech is split at the latest every 8 seconds.
+- Continuous speech is split at the latest every 8 seconds. With **Performans** its caption appears only then; with **Anlık** the words appear earlier.
 - Accents, noise and overlapping speech cause more errors. Languages other than English and Turkish are translated through English and are weaker.
 - Suggestions come from a small local model and can be wrong or out of place. Read the Turkish before you say them.
 
