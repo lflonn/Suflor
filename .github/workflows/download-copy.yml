@@ -1,0 +1,49 @@
+# Fills a release of the public repository with everything the setup downloads (list.txt = kurulum/depo.txt, made by depo_yap.py).
+# Started by hand only. Every file is compared with its SHA-256 before it is uploaded, and once more as users will get it.
+name: Copy of the downloads
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Tag of the release
+        default: kurulum-1
+
+permissions:
+  contents: read
+
+jobs:
+  copy:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.release }}
+    steps:
+      - name: Fetch the list and the text
+        run: |
+          for d in list.txt notes.md; do curl -fsS -o "$d" "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/.github/$d"; done
+          grep -vcE '^[0-9a-f]{64} [A-Za-z0-9_.-]+ https://[^ ]+$' list.txt && exit 1 || wc -l < list.txt
+
+      - name: Download from the origins and check
+        run: |
+          mkdir files
+          xargs -P 6 -L 1 bash -c 'curl -fsSL --retry 5 -o "files/$1" "$2"' < list.txt
+          awk '{print $1 "  files/" $2}' list.txt | sha256sum -c --quiet -
+
+      - name: Upload
+        run: |
+          { cat notes.md; echo; echo '## Original addresses'; echo; awk '{print "- `" $2 "`: <" $3 ">"}' list.txt; } > text.md
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --prerelease --latest=false --title "Setup files" --notes-file text.md
+          gh release view "$TAG" --json assets --jq '.assets[] | select(.state == "uploaded") | .name' | sort > there.txt
+          awk '{print $2}' list.txt | sort | comm -23 - there.txt | while read -r d; do gh release upload "$TAG" "files/$d" --clobber; done
+
+      - name: Check what users will get
+        run: |
+          rm -rf files; mkdir files
+          xargs -P 6 -L 1 bash -c 'curl -fsSL --retry 5 -o "files/$1" "https://github.com/'"$GITHUB_REPOSITORY/releases/download/$TAG"'/$1"' < list.txt
+          awk '{print $1 "  files/" $2}' list.txt | sha256sum -c --quiet - && echo "all $(wc -l < list.txt) files are right"
