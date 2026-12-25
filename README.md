@@ -14,8 +14,8 @@ The interface is in Turkish. Button names are given below as they appear, with t
 
 | | |
 |---|---|
-| Windows | 10 or 11, 64-bit. Tested on Windows 11. Uses Python 3.14 (64-bit), which the setup offers to install if it is missing. |
-| macOS (preview) | 14.2 or later, Apple Silicon or Intel, with Python 3.12. Tried only on virtual Macs with recorded speech: **recording the Mac's sound, the microphone and a Teams meeting have not been tried on a real Mac yet.** |
+| Windows | 10 or 11, 64-bit. Tested on Windows 11. Uses Python 3.14 (64-bit), which the setup installs if it is missing. |
+| macOS (preview) | 14.2 or later, Apple Silicon or Intel. Tried only on virtual Macs with recorded speech: **recording the Mac's sound, the microphone and a Teams meeting have not been tried on a real Mac yet.** |
 | Memory | About 3.4 GB RAM on the CPU |
 | Graphics card | Optional. With an NVIDIA card, speech recognition (except Turkish), translation and suggestions run on it and use about 3 GB of its memory. Without one, or if the card fails, the app runs on the CPU. Nothing for the card is downloaded unless there is one that can be used (Maxwell or newer, driver for CUDA 12). |
 | Speaker names | On Windows from the live caption panel of the Teams desktop app. Without it, and on macOS, speakers are told apart by voice and numbered. |
@@ -28,25 +28,24 @@ The interface is in Turkish. Button names are given below as they appear, with t
 1. Download `Suflor.exe` from [Releases](https://github.com/lflonn/Suflor/releases/latest) and open it. The file is not signed, so Windows may show a warning: choose **More info > Run anyway**.
 2. Choose a folder and press **Kur** (Install). It downloads about 3 GB and uses about 3 GB on the disk; 5 GB must be free. With an NVIDIA card it downloads about 0.7 GB more and uses about 4 GB. If it is interrupted, it continues where it stopped.
 
-No administrator rights are needed. The app goes into the folder you chose, with a shortcut on the desktop and in the Start menu. To uninstall, delete the folder and the shortcuts.
+No administrator rights are needed. If there is no suitable Python, the setup installs it for your user account; it stays when you delete the app and can be removed under *Settings > Apps*. The app goes into the folder you chose, with a shortcut on the desktop and in the Start menu. To uninstall, delete the folder and the shortcuts.
 
 To repair the installation, or after moving the folder, hold **Shift** while opening `Suflör.exe` and press **Onar** (Repair).
 
 ### macOS
 
-1. Install Python 3.12 from [python.org](https://www.python.org/downloads/macos/).
-2. Open Terminal and paste this line. It downloads Suflör for your kind of Mac into the folder `Suflor` in your home folder and starts the setup:
+1. Open Terminal and paste this line. It downloads Suflör for your kind of Mac into the folder `Suflor` in your home folder and starts the setup:
 
    ```bash
    cd ~ && curl -fLo Suflor.zip "https://github.com/lflonn/Suflor/releases/latest/download/Suflor-mac-$(uname -m).zip" && unzip -q Suflor.zip && rm Suflor.zip && bash Suflor/Suflor.command
    ```
 
-   The setup downloads about 3 GB and uses about 3 GB on the disk; 5 GB must be free. If it is interrupted, open `Suflor.command` again and it continues.
-3. After **Başlat** (Start), macOS asks to let Terminal record system audio and use the microphone. Allow both. If you refused, change it under *System Settings > Privacy & Security* and open the app again. Without the permission macOS delivers silence instead of an error.
+   The setup downloads about 3 GB, including Python, and uses about 3 GB on the disk; 5 GB must be free. If it is interrupted, open `Suflor.command` again and it continues.
+2. After **Başlat** (Start), macOS asks to let Terminal record system audio and use the microphone. Allow both. If you refused, change it under *System Settings > Privacy & Security* and open the app again. Without the permission macOS delivers silence instead of an error.
 
-Later, open `Suflor.command` in that folder. Its Terminal window stays open while the app is in use. The app is not signed: if you download the zip file with a browser instead, macOS blocks it.
+The setup puts a shortcut, `Suflor`, on the desktop; macOS may ask to let Terminal access the desktop folder. If you refuse, open `Suflor.command` in the folder `Suflor` instead. Its Terminal window stays open while the app is in use. The app is not signed: if you download the zip file with a browser instead, macOS blocks it.
 
-To repair the installation or after moving the folder, type `bash ~/Suflor/Suflor.command onar` in Terminal. To uninstall, delete the folder.
+To repair the installation or after moving the folder, type `bash ~/Suflor/Suflor.command onar` in Terminal. To uninstall, delete the folder and the shortcut.
 
 Differences from Windows: names are never read from Teams, the pronunciation is not shown, everything runs on the CPU, and a Teams window in full screen covers the captions. The shortcuts are Command+Return (suggest) and Command+1, 2, 3 (pick a reply).
 
@@ -61,7 +60,7 @@ The app looks for a new version on GitHub when it opens and every 6 hours while 
 
 Checking cannot be turned off. **Şimdi denetle** (Check now) looks at once, also after the question was postponed.
 
-Your settings, transcripts, terms, `hazir.py`, `cumleler.py` and `sozluk.py` are kept. The downloaded file is compared with the checksum published next to it before it is installed. On Windows, version 1.0.0 cannot update itself: open the new `Suflor.exe` and press **Onar**.
+Your settings, transcripts, terms, `hazir.py`, `cumleler.py` and `sozluk.py` are kept. An update is installed only if it carries the digital signature of Suflör and has not been changed since. On Windows, version 1.0.0 cannot update itself: open the new `Suflor.exe` and press **Onar**.
 
 ## Use
 
@@ -133,7 +132,7 @@ If Teams gives no name, or the sound comes from somewhere else, the app tells pe
 
 ## Privacy
 
-If the transcript is on, the text of the conversation and the speakers' names are written unencrypted to the `transkriptler` folder on this computer. Audio is never recorded. The voiceprints used to tell speakers apart stay in memory and are never written to disk. Suggestions and typed text stay in memory. The internet is used only for setup and updates. The update check reads the list of versions from GitHub and sends nothing about you or your conversations; it cannot be turned off. Without an internet connection the app works as usual. The app does not sign in to Teams or press any button in it; it only reads the caption panel on the screen.
+If the transcript is on, the text of the conversation and the speakers' names are written unencrypted to the `transkriptler` folder on this computer. Audio is never recorded. The voiceprints used to tell speakers apart stay in memory and are never written to disk. Suggestions and typed text stay in memory. On Windows, if other accounts of the computer could open the app's folder, the setup limits it to you and the administrators; on a Mac only you can open it. The internet is used only for setup and updates. The setup downloads everything from the releases of this repository; only computers with an NVIDIA card also get NVIDIA's libraries, from NVIDIA's packages on PyPI. The update check reads the list of versions from GitHub and sends nothing about you or your conversations; it cannot be turned off. Without an internet connection the app works as usual. The app does not sign in to Teams or press any button in it; it only reads the caption panel on the screen.
 
 ## License
 

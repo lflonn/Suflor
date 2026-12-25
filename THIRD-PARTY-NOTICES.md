@@ -1,6 +1,6 @@
 # Third-party notices
 
-This repository contains none of the models and libraries below. The setup in `Suflör.exe` or `Suflor.command` downloads them from PyPI and Hugging Face onto the user's computer, and each one keeps its own license.
+The models and libraries below are not part of Suflör, and each one keeps its own license. Unmodified copies are attached to the release `kurulum-1` of the public repository [lflonn/Suflor](https://github.com/lflonn/Suflor/releases/tag/kurulum-1), from which the setup downloads them; its text names the original address of every file.
 
 ## Models
 
@@ -19,12 +19,12 @@ The translation models are the OPUS-MT work of the Language Technology Research 
 
 | Component | License |
 |---|---|
+| [Python](https://www.python.org) (on Windows python.org's own installer, only if Python is missing; on macOS the build of [python-build-standalone](https://github.com/astral-sh/python-build-standalone)) | PSF-2.0; the libraries inside have their own licenses |
 | faster-whisper, CTranslate2, onnxruntime, comtypes | MIT |
 | PyAudioWPatch, sentencepiece, sherpa-onnx | Apache-2.0 |
-| PyAV | BSD-3-Clause (the bundled FFmpeg has its own license) |
 | catap, PyObjC, sounddevice (only on macOS) | MIT |
-| NVIDIA cuBLAS and cuDNN (only with an NVIDIA card, the needed files from NVIDIA's PyPI packages, unmodified) | NVIDIA's own license |
+| NVIDIA cuBLAS and cuDNN (only with an NVIDIA card, the needed files directly from NVIDIA's PyPI packages, unmodified; not in our release) | NVIDIA's own license |
 
-The other packages pinned in `requirements.txt` are dependencies of these libraries; their licenses are listed on their PyPI pages. PyTorch and Transformers (`kurulum/requirements-donusum.txt`) are used only if a ready model is no longer offered and the original has to be converted; they are deleted afterwards.
+The other packages pinned in `requirements.txt` are dependencies of these libraries; their licenses are listed on their PyPI pages. PyAV, which faster-whisper names as a dependency, is not used or installed.
 
 The compiled modules in `Suflor.exe` and the `Suflor-mac` packages contain parts of the [Nuitka](https://nuitka.net) runtime library, Copyright (c) Kay Hayen, used under the Nuitka Runtime Library Exception 1.0 to the GNU AGPL v3.
