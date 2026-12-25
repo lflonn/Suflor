@@ -117,6 +117,12 @@ jobs:
           if pgrep -f app/main.py > /dev/null; then echo "  PASS  the shortcut opens the app"; else echo "  FAIL  the shortcut opens the app"; exit 1; fi
           pkill -f app/main.py || true
 
+      - name: Try what is new
+        if: always() && steps.install.outputs.installed == 'true'
+        run: |
+          cd "$RUNNER_TEMP/src"
+          [ ! -f tests/deneme_ozellikler.py ] || PYTHONUTF8=1 .venv/bin/python tests/deneme_ozellikler.py "$RUNNER_TEMP/details" 2> "$RUNNER_TEMP/details/ozellikler-errors.txt"
+
       # The compiler for the package comes from PyPI
       - name: Try the app
         if: always() && steps.install.outputs.installed == 'true'
@@ -243,13 +249,13 @@ jobs:
           $ErrorActionPreference = 'Continue'        # with Stop, the first line that a program writes to its error output ends the step
           $src = "$env:RUNNER_TEMP\src"; $ayrinti = "$env:RUNNER_TEMP\details"; $hata = 0
           foreach ($k in '.venv', 'models') { robocopy "C:\ortak\Suflor\$k" "$src\$k" /E /NFL /NDL /NJH /NJS /NP | Out-Null }
-          foreach ($t in 'test_27_guncelleme', 'test_28_guncelleme_gercek', 'test_41_kaldirma', 'test_42_mac_kaldirma') {
+          foreach ($t in 'test_27_guncelleme', 'test_28_guncelleme_gercek', 'test_41_kaldirma') {
             & "$src\.venv\Scripts\python.exe" -X utf8 "$src\tests\$t.py" 2> "$ayrinti\$t-errors.txt" | Tee-Object "$ayrinti\$t.txt" | Where-Object { $_ -match '^ *(PASS|FAIL) ' }
             if ($LASTEXITCODE) { "  FAIL  $t"; $hata = 1 }
           }
           exit $hata
 
-      # As the exe of a release is made. It is not the released one: that is built and signed on the owner's computer
+      # As the exe of a release is made. It is in the encrypted details; only the owner's computer can sign it
       - name: Compile, install and open
         if: always() && steps.install.outputs.installed == 'true'
         shell: powershell
@@ -259,6 +265,7 @@ jobs:
           function Sonuc($iyi, $ad) { if ($iyi) { "  PASS  $ad" } else { "  FAIL  $ad"; $script:hata = 1 } }
           & "$src\.venv\Scripts\python.exe" -X utf8 "$src\kurulum\derle.py" > "$ayrinti\derle.txt" 2> "$ayrinti\derle-errors.txt"
           Sonuc (Test-Path "$src\dagitim\Suflor.exe") 'compiled'
+          Copy-Item "$src\dagitim\Suflor.exe" $ayrinti -ErrorAction SilentlyContinue
           if (-not (Test-Path "$src\dagitim\Suflor.exe")) { exit 1 }
           foreach ($k in 'app\main.py', 'models\ayirma') { if (Test-Path "$src\$k") { New-Item -ItemType Directory (Split-Path "$yer\$k") -Force | Out-Null; Copy-Item "$src\$k" "$yer\$k" -Recurse } }
           $s = Start-Process "$src\dagitim\Suflor.exe" -ArgumentList '/kur', $yer -Wait -PassThru
