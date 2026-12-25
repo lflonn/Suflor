@@ -8,6 +8,10 @@ on:
       ref:
         description: Branch or tag of the source
         default: main
+      short:
+        description: Only the setup and what is new, on the Macs
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -125,7 +129,7 @@ jobs:
 
       # The compiler for the package comes from PyPI
       - name: Try the app
-        if: always() && steps.install.outputs.installed == 'true'
+        if: always() && !inputs.short && steps.install.outputs.installed == 'true'
         run: |
           sudo sed -i '' '/^0\.0\.0\.0 /d' /etc/hosts
           cd "$RUNNER_TEMP/src"
@@ -154,6 +158,7 @@ jobs:
 
   windows:
     needs: key
+    if: ${{ !inputs.short }}
     runs-on: windows-2025
     timeout-minutes: 100
     defaults:
