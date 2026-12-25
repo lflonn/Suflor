@@ -1,140 +1,155 @@
 # Suflör
 
-A Windows and macOS app that makes international business meetings easier for Turkish-speaking teams. Suflör is Turkish for prompter, the person who whispers lines to an actor on stage.
+Suflör, yabancılarla yapılan iş toplantılarını Türkçe konuşan ekipler için kolaylaştıran bir Windows ve macOS uygulamasıdır. Adını, sahnedeki oyuncuya repliğini fısıldayan kişiden alır.
 
-- **Follow:** shows live Turkish captions for what the other side says, with the speaker's name from Teams, or "Konuşmacı 1", "Konuşmacı 2" (Speaker 1, 2) told apart by voice.
-- **Reply:** suggests short replies in English with their Turkish, and turns the Turkish you type into English you can read aloud.
-- **Remember:** keeps a bilingual transcript, lets you star important moments and writes a summary.
+- **Takip edin:** Karşı tarafın söylediklerini canlı Türkçe altyazı olarak gösterir. Konuşanın adını Teams'ten alır; ad yoksa kişileri sesinden ayırıp "Konuşmacı 1", "Konuşmacı 2" diye yazar.
+- **Cevap verin:** Kısa İngilizce cevapları Türkçesiyle birlikte önerir. Türkçe yazdığınızı da sesli okuyabileceğiniz İngilizceye çevirir.
+- **Hatırlayın:** Toplantının iki dilli dökümünü tutar, önemli anları yıldızlamanızı sağlar ve özet yazar.
 
-Everything runs on the user's own computer; no audio or text from the meeting leaves it.
+Her şey kendi bilgisayarınızda çalışır; toplantının sesi ve metni bilgisayarınızdan çıkmaz.
 
-The interface is in Turkish. Button names are given below as they appear, with their meaning in brackets.
-
-## Compatibility
+## Hangi bilgisayarlarda çalışır?
 
 | | |
 |---|---|
-| Windows | 10 or 11, 64-bit. Tested on Windows 11. Uses Python 3.14 (64-bit), which the setup installs if it is missing. |
-| macOS (preview) | 14.2 or later, Apple Silicon or Intel. Tried only on virtual Macs with recorded speech: **recording the Mac's sound, the microphone and a Teams meeting have not been tried on a real Mac yet.** |
-| Memory | About 3.4 GB RAM on the CPU |
-| Graphics card | Optional. With an NVIDIA card, speech recognition (except Turkish), translation and suggestions run on it and use about 3 GB of its memory. Without one, or if the card fails, the app runs on the CPU. Nothing for the card is downloaded unless there is one that can be used (Maxwell or newer, driver for CUDA 12). |
-| Speaker names | On Windows from the live caption panel of the Teams desktop app. Without it, and on macOS, speakers are told apart by voice and numbered. |
-| Not supported | Linux; AMD, Intel and Apple graphics acceleration |
+| Windows | 10 veya 11, 64 bit. Windows 11'de denendi. Python 3.14 (64 bit) kullanır; yoksa kurulum yükler. |
+| macOS (ön sürüm) | 14.2 veya sonrası, Apple Silicon ya da Intel. Yalnızca sanal Mac'lerde, kayıtlı konuşmalarla denendi: **Mac'in sesini kaydetme, mikrofon ve Teams toplantısı henüz gerçek bir Mac'te denenmedi.** |
+| Bellek | İşlemciyle çalışırken yaklaşık 3,4 GB RAM |
+| Ekran kartı | Şart değil. NVIDIA kart varsa konuşma tanıma (Türkçe hariç), çeviri ve öneriler kartta çalışır ve kart belleğinin yaklaşık 3 GB'ını kullanır. Kart yoksa ya da çalışmazsa uygulama işlemciyi kullanır. Kart için gereken dosyalar yalnızca uygun bir kart varsa indirilir (Maxwell veya daha yeni, CUDA 12 destekleyen sürücü). |
+| Konuşan adları | Windows'ta Teams masaüstü uygulamasının canlı altyazı panelinden okunur. Panel yoksa ve macOS'ta kişiler sesinden ayrılıp numaralanır. |
+| Desteklenmeyen | Linux; AMD, Intel ve Apple ekran kartıyla hızlandırma |
 
-## Setup
+<a id="setup"></a>
+
+## Kurulum
 
 ### Windows
 
-1. Download `Suflor.exe` from [Releases](https://github.com/lflonn/Suflor/releases/latest) and open it. The file is not signed, so Windows may show a warning: choose **More info > Run anyway**.
-2. Choose a folder and press **Kur** (Install). It downloads about 3 GB and uses about 3 GB on the disk; 5 GB must be free. With an NVIDIA card it downloads about 0.7 GB more and uses about 4 GB. If it is interrupted, it continues where it stopped.
+1. [Sürümler sayfasından](https://github.com/lflonn/Suflor/releases/latest) `Suflor.exe` dosyasını indirip açın. Dosya imzalı olmadığı için Windows uyarı gösterebilir: **Ek bilgi > Yine de çalıştır**'ı seçin.
+2. Klasörü seçip **Kur**'a basın. Yaklaşık 3 GB indirir ve diskte yaklaşık 3 GB yer kaplar; 5 GB boş yer gerekir. NVIDIA kart varsa yaklaşık 0,7 GB daha indirir ve toplam 4 GB kadar yer kaplar. Yarıda kesilirse kaldığı yerden devam eder.
 
-No administrator rights are needed. If there is no suitable Python, the setup installs it for your user account; it stays when you delete the app and can be removed under *Settings > Apps*. The app goes into the folder you chose, with a shortcut on the desktop and in the Start menu. To uninstall, delete the folder and the shortcuts.
+Yönetici izni gerekmez. Bilgisayarda uygun bir Python yoksa kurulum onu kendi kullanıcı hesabınıza yükler. Uygulama seçtiğiniz klasöre kurulur; masaüstüne ve Başlat menüsüne kısayol konur.
 
-To repair the installation, or after moving the folder, hold **Shift** while opening `Suflör.exe` and press **Onar** (Repair).
+Kurulumu onarmak için ya da klasörü taşıdıktan sonra, **Shift**'e basılı tutarak `Suflör.exe` dosyasını açın ve **Onar**'a basın.
 
 ### macOS
 
-1. Open Terminal and paste this line. It downloads Suflör for your kind of Mac into the folder `Suflor` in your home folder and starts the setup:
+1. Terminal'i açıp şu satırı yapıştırın. Mac'inize uygun Suflör'ü ev klasörünüzdeki `Suflor` klasörüne indirir ve kurulumu başlatır:
 
    ```bash
    cd ~ && curl -fLo Suflor.zip "https://github.com/lflonn/Suflor/releases/latest/download/Suflor-mac-$(uname -m).zip" && unzip -q Suflor.zip && rm Suflor.zip && bash Suflor/Suflor.command
    ```
 
-   The setup downloads about 3 GB, including Python, and uses about 3 GB on the disk; 5 GB must be free. If it is interrupted, open `Suflor.command` again and it continues.
-2. After **Başlat** (Start), macOS asks to let Terminal record system audio and use the microphone. Allow both. If you refused, change it under *System Settings > Privacy & Security* and open the app again. Without the permission macOS delivers silence instead of an error.
+   Kurulum, Python dahil yaklaşık 3 GB indirir ve diskte yaklaşık 3 GB yer kaplar; 5 GB boş yer gerekir. Yarıda kesilirse `Suflor.command` dosyasını yeniden açın, kaldığı yerden devam eder.
+2. **Başlat**'a bastıktan sonra macOS, Terminal'in sistem sesini kaydetmesi ve mikrofonu kullanması için izin ister. İkisine de izin verin. Reddettiyseniz *Sistem Ayarları > Gizlilik ve Güvenlik* bölümünden değiştirip uygulamayı yeniden açın. İzin yoksa macOS hata göstermez, yalnızca sessizlik verir.
 
-The setup puts a shortcut, `Suflor`, on the desktop; macOS may ask to let Terminal access the desktop folder. If you refuse, open `Suflor.command` in the folder `Suflor` instead. Its Terminal window stays open while the app is in use. The app is not signed: if you download the zip file with a browser instead, macOS blocks it.
+Kurulum masaüstüne `Suflor` adlı bir kısayol koyar; macOS, Terminal'in masaüstü klasörüne erişmesi için izin isteyebilir. İzin vermezseniz `Suflor` klasöründeki `Suflor.command` dosyasını açın. Uygulama açıkken Terminal penceresi de açık kalır. Uygulama imzalı değildir: zip dosyasını tarayıcıyla indirirseniz macOS engeller.
 
-To repair the installation or after moving the folder, type `bash ~/Suflor/Suflor.command onar` in Terminal. To uninstall, delete the folder and the shortcut.
+Kurulumu onarmak için ya da klasörü taşıdıktan sonra Terminal'e `bash ~/Suflor/Suflor.command onar` yazın.
 
-Differences from Windows: names are never read from Teams, the pronunciation is not shown, everything runs on the CPU, and a Teams window in full screen covers the captions. The shortcuts are Command+Return (suggest) and Command+1, 2, 3 (pick a reply).
+Windows'tan farkları: adlar Teams'ten okunmaz, okunuş gösterilmez, her şey işlemcide çalışır ve tam ekran Teams penceresi altyazıların üstünü örter. Kısayollar Command+Return (cevap öner) ve Command+1, 2, 3 (cevap seç) tuşlarıdır.
 
-### Updates
+### Kaldırma
 
-The app looks for a new version on GitHub when it opens and every 6 hours while it is open. **Ayarlar > Güncelleme** (Settings > Update) decides what happens:
+Uygulamayı kapatın, sonra klasörünü ve kısayollarını silin. Transkriptleriniz de o klasördedir; kalmasını istiyorsanız önce `transkriptler` klasörünü başka bir yere kopyalayın.
 
-| Choice | Effect |
+Windows'ta kurulumun yüklediği Python bilgisayarda kalır, çünkü başka programlar da kullanıyor olabilir. Gerekmiyorsa *Ayarlar > Uygulamalar* bölümünden kaldırabilirsiniz.
+
+### Güncelleme
+
+Uygulama açılırken ve açık kaldıkça 6 saatte bir GitHub'da yeni sürüm olup olmadığına bakar. Ne yapacağını **Ayarlar > Güncelleme** bölümünden seçersiniz:
+
+| Seçenek | Ne olur? |
 |---|---|
-| **Bana sor** (Ask me, default) | Asks first. After **Güncelle** the app closes, is updated and opens again. It never asks while it is listening; the question waits for **Durdur**. **Ertele** (Postpone) puts the question off for a day, for 7 days at most. After that the app downloads the update by itself and installs it the next time it is opened. |
-| **Otomatik kur** (Install automatically) | Downloads in the background and installs the next time the app is opened |
+| **Bana sor** (varsayılan) | Önce sorar. **Güncelle**'ye basınca uygulama kapanır, güncellenir ve yeniden açılır. Dinlerken sormaz; soru **Durdur**'a basmanızı bekler. **Ertele** soruyu bir gün, toplamda en fazla 7 gün erteler. Bu süre dolunca güncelleme kendiliğinden iner ve uygulamanın bir sonraki açılışında kurulur. |
+| **Otomatik kur** | Arka planda indirir, uygulamanın bir sonraki açılışında kurar. |
 
-Checking cannot be turned off. **Şimdi denetle** (Check now) looks at once, also after the question was postponed.
+Denetleme kapatılamaz. **Şimdi denetle**, soruyu ertelemiş olsanız bile hemen bakar.
 
-Your settings, transcripts, terms, `hazir.py`, `cumleler.py` and `sozluk.py` are kept. An update is installed only if it carries the digital signature of Suflör and has not been changed since. On Windows, version 1.0.0 cannot update itself: open the new `Suflor.exe` and press **Onar**.
+Ayarlarınız, transkriptleriniz, terimleriniz ve `hazir.py`, `cumleler.py`, `sozluk.py` dosyaları korunur. Bir güncelleme ancak Suflör'ün dijital imzasını taşıyorsa ve sonradan değiştirilmemişse kurulur. Windows'taki 1.0.0 sürümü kendini güncelleyemez: yeni `Suflor.exe` dosyasını açıp **Onar**'a basın.
 
-## Use
+## Kullanım
 
-1. Open Suflör from the desktop shortcut, or `Suflör.exe` (on macOS `Suflor.command`) in its folder.
-2. Press **Başlat** (Start). English speech is translated into Turkish; Turkish speech is written as it is.
-3. Type Turkish in the box at the bottom, press **Enter** and read the English aloud. Shift+Enter starts a new line.
-4. When the other side stops talking, three replies in English appear with their Turkish below. Click one (or press Ctrl+1, 2, 3) to see it in large type.
+1. Suflör'ü masaüstündeki kısayoldan ya da klasöründeki `Suflör.exe` (macOS'ta `Suflor.command`) dosyasından açın.
+2. **Başlat**'a basın. İngilizce konuşma Türkçeye çevrilir, Türkçe konuşma olduğu gibi yazılır.
+3. Alttaki kutuya Türkçe yazıp **Enter**'a basın ve çıkan İngilizceyi sesli okuyun. Shift+Enter yeni satıra geçer.
+4. Karşı taraf susunca altta Türkçesi yazan üç İngilizce cevap çıkar. Birine tıklayın (ya da Ctrl+1, 2, 3'e basın), büyük yazıyla açılır.
 
-- On the CPU the first suggestion comes about 5-7 seconds after the speech ends; it is faster with an NVIDIA card. If the other side speaks again, the suggestions are prepared again for the new words.
-- The English you picked or typed stays on screen for at least 15 seconds. Press **Yeni öneriler** (New suggestions) for what arrived meanwhile.
-- If a reply needs a fact about you, its place is left as `___`.
-- Common meeting questions (introductions, questions so far, screen sharing, a suitable time) have ready replies in `app\hazir.py`, which you can change.
-- Click an earlier caption to see suggestions for it. You can scroll back through the last 100 captions.
-- The switch **Otomatik öneri** (Automatic suggestions) turns automatic suggestions on and off. **Cevap öner** (Suggest reply, Ctrl+Space) always works.
-- Each suggestion can be made shorter (**Kısalt**), politer (**Kibarlaştır**) or replaced (**Başka öner**), in the list and while you are reading it in large type.
-- Ready phrases that buy time (F1-F6), such as **Biraz düşüneyim** (Let me think), open at once. Change them in `app\cumleler.py`.
-- An approximate pronunciation in Turkish letters is shown below the large English if Windows' English (US) voice is installed.
-- **Ayarlar > Performans > Altyazılar nasıl gelsin?** (Settings > Performance > How should captions arrive?) decides when a caption appears. **Performans** (Performance, default) writes it when the person pauses. **Anlık** (Instant) writes while the person is still speaking, in a dimmer colour, and corrects it when the sentence is over. Until then the text can change or be wrong. It uses more of the processor and the battery, and suggestions can come later.
-- **Ayarlar > Altyazı > Yazı boyutu** (Settings > Captions > Font size) makes the captions and the large English bigger or smaller.
-- **Küçült** (Shrink) leaves a small window with only the last caption and the suggestions.
-- The four bars at the top left are green while listening, turn amber and move while speech is heard, and turn coral when there is a problem.
+### Cevaplar ve öneriler
 
-### Terms
+- İşlemciyle ilk öneri, konuşma bittikten yaklaşık 5-7 saniye sonra gelir; NVIDIA kartla daha hızlıdır. Karşı taraf yeniden konuşursa öneriler yeni sözlere göre baştan hazırlanır.
+- Seçtiğiniz ya da yazdığınız İngilizce en az 15 saniye ekranda kalır. O sırada gelenleri görmek için **Yeni öneriler**'e basın.
+- Cevap için sizinle ilgili bir bilgi gerekiyorsa yeri `___` olarak boş bırakılır.
+- Sık sorulan toplantı sorularının (tanışma, buraya kadar soru var mı, ekran paylaşımı, uygun saat) hazır cevapları vardır. Bunları `app\hazir.py` dosyasından değiştirebilirsiniz.
+- Eski bir altyazıya tıklayınca ona uygun öneriler gelir. Son 100 altyazıya geri kaydırabilirsiniz.
+- **Otomatik öneri** anahtarı kendiliğinden gelen önerileri açıp kapatır. **Cevap öner** (Ctrl+Space) iki durumda da çalışır.
+- Her öneriyi hem listede hem büyük yazıyla okurken kısaltabilir (**Kısalt**), kibarlaştırabilir (**Kibarlaştır**) ya da değiştirebilirsiniz (**Başka öner**).
+- **Biraz düşüneyim** gibi zaman kazandıran hazır cümleler (F1-F6) hemen açılır. Bunları `app\cumleler.py` dosyasından değiştirebilirsiniz.
+- Windows'un İngilizce (ABD) sesi yüklüyse büyük İngilizcenin altında yaklaşık Türkçe okunuşu da yazar.
 
-Open **Ayarlar > Altyazı > Terimler > Düzenle** (Settings > Captions > Terms > Edit) to add names and terms that should be heard and translated correctly. They are stored in `terimler.txt`, one per line.
+### Altyazılar
 
-| Written as | Effect |
+- **Ayarlar > Performans > Altyazılar nasıl gelsin?** altyazının ne zaman çıkacağını belirler. **Performans** (varsayılan) altyazıyı kişi duraklayınca yazar. **Anlık** ise kişi konuşurken soluk renkle yazar, söz bitince düzeltir. O zamana kadar metin değişebilir ya da yanlış olabilir. Anlık, işlemciyi ve pili daha çok kullanır, öneriler de daha geç gelebilir.
+- **Ayarlar > Altyazı > Yazı boyutu** altyazıları ve büyük İngilizceyi büyütüp küçültür.
+- **Küçült**, yalnızca son altyazıyı ve önerileri gösteren küçük bir pencere bırakır.
+- Sol üstteki dört çubuk dinlerken yeşildir. Konuşma duyulunca sarıya dönüp hareket eder, sorun olunca mercan rengi olur.
+
+### Terimler
+
+Doğru duyulmasını ve çevrilmesini istediğiniz adları ve terimleri **Ayarlar > Altyazı > Terimler > Düzenle** ile ekleyin. Terimler `terimler.txt` dosyasında, her satırda bir tane olacak biçimde saklanır.
+
+| Yazılışı | Etkisi |
 |---|---|
-| `Jane Smith`, `FortiGate` | Helps it to be heard correctly |
-| `switch` | Heard correctly and kept as it is in the translation |
-| `firewall = güvenlik duvarı` | Your equivalent is used in the translation |
+| `Jane Smith`, `FortiGate` | Doğru duyulmasına yardım eder |
+| `switch` | Doğru duyulur ve çeviride olduğu gibi kalır |
+| `firewall = güvenlik duvarı` | Çeviride sizin karşılığınız kullanılır |
 
-About 320 network and network security terms are built in (`terimler-ag-guvenligi.txt`). The same window lists them under **Ağ güvenliği**, next to your own terms (**Sizin**), with a search box. To change a built-in translation, select the term, correct it and press **Ekle**. Your first 40 terms are used as a hint for recognition. For general words that are translated wrongly, use `app\sozluk.py`.
+Yaklaşık 320 ağ ve ağ güvenliği terimi hazır gelir (`terimler-ag-guvenligi.txt`). Aynı pencerede, kendi terimlerinizin (**Sizin**) yanındaki **Ağ güvenliği** sekmesinde listelenir ve aranabilir. Hazır bir çeviriyi değiştirmek için terimi seçin, düzeltin ve **Ekle**'ye basın. İlk 40 teriminiz konuşma tanımaya ipucu olarak verilir. Yanlış çevrilen genel sözcükler için `app\sozluk.py` dosyasını kullanın.
 
-### Transcript and summary
+### Transkript ve özet
 
-- Speech is written to text files in the `transkriptler` folder with the time, the speaker, the Turkish and the original English. **Ayarlar > Transkript > Kayıtlı toplantılar** (Settings > Transcript > Saved meetings) opens them in the app.
-- Your own words are recognised from the microphone and written as **Ben** (Me). The microphone opens with **Başlat** and closes with **Durdur** (Stop). **Muting yourself in Teams does not stop it.** Both can be turned off under **Ayarlar > Transkript**.
-- **★ Önemli** (Important, F8) stars the last caption or the clicked one.
-- **Özetle** (Summarise) writes a summary after **Durdur**. Check it against the transcript: the small local model can skip or misunderstand things. Starred sentences are copied into the summary unchanged.
-- A headset is recommended. With speakers, the other side's voice is filtered out of the microphone, but your words can be incomplete when both sides talk at once.
-- Tell the people in the meeting that you keep a transcript; workplace rules may require consent.
+- Konuşmalar saat, konuşan, Türkçesi ve İngilizce aslıyla `transkriptler` klasöründeki metin dosyalarına yazılır. **Ayarlar > Transkript > Kayıtlı toplantılar** bunları uygulamada açar.
+- Kendi sözleriniz mikrofondan tanınır ve **Ben** diye yazılır. Mikrofon **Başlat** ile açılır, **Durdur** ile kapanır. **Teams'te sesinizi kapatmak mikrofonu durdurmaz.** Transkript de mikrofon da **Ayarlar > Transkript** bölümünden kapatılabilir.
+- **★ Önemli** (F8), son altyazıyı ya da tıkladığınız altyazıyı yıldızlar.
+- **Özetle**, **Durdur**'dan sonra özet yazar. Özeti transkriptle karşılaştırın: küçük yerel model bazı şeyleri atlayabilir ya da yanlış anlayabilir. Yıldızlı cümleler özete değiştirilmeden girer.
+- Kulaklık önerilir. Hoparlör kullanırsanız karşı tarafın sesi mikrofondan ayıklanır, ama iki taraf aynı anda konuşursa sözleriniz eksik kalabilir.
+- Toplantıdakilere döküm tuttuğunuzu söyleyin; iş yerinizin kuralları onay gerektirebilir.
 
-### Speaker names
+### Konuşan adları
 
-Turn on live captions in the Teams meeting (**More > Captions**). The app reads the name from that panel, so it must stay visible inside the meeting window.
+Teams toplantısında canlı altyazıları açın (**Diğer > Altyazılar**, İngilizce Teams'te **More > Captions**). Uygulama adı o panelden okur, bu yüzden panel toplantı penceresinde görünür kalmalıdır.
 
-If Teams gives no name, or the sound comes from somewhere else, the app tells people apart by their voice and writes **Konuşmacı 1**, **Konuşmacı 2** and so on, in order of appearance.
+Teams ad vermezse ya da ses başka bir yerden geliyorsa uygulama kişileri sesinden ayırır ve ortaya çıkış sırasına göre **Konuşmacı 1**, **Konuşmacı 2** diye yazar.
 
-- While the Teams panel is open, a caption waits up to 6 seconds for the Teams name before it gets a number.
-- Once Teams has named a voice twice, that name is also used for the captions Teams misses.
-- Very short words such as "Okay." from a voice not heard before stay without a name.
-- Similar voices can be mixed up, and if two people speak without a pause between them, both end up in one caption with one name.
-- The numbers start again from 1 if **Başlat** is pressed more than 30 minutes after **Durdur**, or when the app is reopened.
+- Teams paneli açıkken bir altyazı, numara almadan önce Teams'teki adı en fazla 6 saniye bekler.
+- Teams bir sesin adını iki kez verdiyse, Teams'in kaçırdığı altyazılarda da o ad kullanılır.
+- Daha önce duyulmamış bir sesten gelen "Okay." gibi çok kısa sözler adsız kalır.
+- Benzer sesler karışabilir. İki kişi arada duraklama olmadan konuşursa ikisi tek altyazıda, tek adla yer alır.
+- **Durdur**'dan 30 dakikadan uzun süre sonra **Başlat**'a basarsanız ya da uygulamayı yeniden açarsanız numaralar 1'den başlar.
 
-### Troubleshooting
+### Sorun giderme
 
-- **No captions:** check *Settings > Devices > Speaker* in Teams and pick the same device from the audio output list in the app.
-- **Wrong language detected:** open the language menu at the top left, which shows what is heard, and pick **İngilizce** (English) or **Türkçe** (Turkish).
-- **To switch between the graphics card and the CPU:** pick **Ekran kartı** or **İşlemci** under **Ayarlar > Performans** (Settings > Performance). It takes a few seconds, captions continue meanwhile, and the choice is remembered. Suggestions are slower on the CPU. The environment variable `SUFLOR_ISLEMCI=1` forces the CPU.
-- **The graphics card cannot be picked:** the same tab says why. After adding a card, press **Etkinleştir** (Activate) there; it downloads about 0.65 GB while captions go on. After installing the NVIDIA driver, press **Yeniden denetle** (Check again). If a card is missing only for a while, the app uses it again when it is back.
-- **To reset the settings:** delete `ayarlar.json`.
+- **Altyazı gelmiyor:** Teams'te *Ayarlar > Cihazlar > Hoparlör* bölümüne bakın ve uygulamadaki ses çıkışı listesinden aynı cihazı seçin.
+- **Dil yanlış algılanıyor:** Sol üstte, duyulan dili gösteren menüyü açıp **İngilizce** ya da **Türkçe**'yi seçin.
+- **Ekran kartı ile işlemci arasında geçiş:** **Ayarlar > Performans** bölümünden **Ekran kartı** ya da **İşlemci**'yi seçin. Geçiş birkaç saniye sürer, bu sırada altyazılar devam eder ve seçiminiz hatırlanır. Öneriler işlemcide daha yavaştır. `SUFLOR_ISLEMCI=1` ortam değişkeni işlemciyi zorunlu kılar.
+- **Ekran kartı seçilemiyor:** Nedeni aynı sekmede yazar. Bilgisayara sonradan kart taktıysanız oradaki **Etkinleştir**'e basın; altyazılar sürerken yaklaşık 0,65 GB indirir. NVIDIA sürücüsünü yükledikten sonra **Yeniden denetle**'ye basın. Kart yalnızca bir süreliğine yoksa geri geldiğinde yeniden kullanılır.
+- **Ayarları sıfırlamak:** `ayarlar.json` dosyasını silin.
 
-## Limits
+## Bilinen sınırlar
 
-- It hears every sound the computer plays, not only Teams.
-- Continuous speech is split at the latest every 8 seconds. With **Performans** its caption appears only then; with **Anlık** the words appear earlier.
-- Accents, noise and overlapping speech cause more errors. Languages other than English and Turkish are translated through English and are weaker.
-- Suggestions come from a small local model and can be wrong or out of place. Read the Turkish before you say them.
+- Yalnızca Teams'i değil, bilgisayarın çaldığı her sesi duyar.
+- Kesintisiz konuşma en geç 8 saniyede bir bölünür. **Performans** seçiliyken altyazı ancak o zaman çıkar; **Anlık** seçiliyken sözler daha erken görünür.
+- Aksan, gürültü ve üst üste konuşma hataları artırır. İngilizce ve Türkçe dışındaki diller İngilizce üzerinden çevrilir ve sonuç daha zayıftır.
+- Öneriler küçük bir yerel modelden gelir; yanlış ya da yersiz olabilir. Söylemeden önce Türkçesini okuyun.
 
-## Privacy
+## Gizlilik
 
-If the transcript is on, the text of the conversation and the speakers' names are written unencrypted to the `transkriptler` folder on this computer. Audio is never recorded. The voiceprints used to tell speakers apart stay in memory and are never written to disk. Suggestions and typed text stay in memory. On Windows, if other accounts of the computer could open the app's folder, the setup limits it to you and the administrators; on a Mac only you can open it. The internet is used only for setup and updates. The setup downloads everything from the releases of this repository; only computers with an NVIDIA card also get NVIDIA's libraries, from NVIDIA's packages on PyPI. The update check reads the list of versions from GitHub and sends nothing about you or your conversations; it cannot be turned off. Without an internet connection the app works as usual. The app does not sign in to Teams or press any button in it; it only reads the caption panel on the screen.
+- **Kayıt:** Transkript açıksa konuşmanın metni ve konuşanların adları bu bilgisayardaki `transkriptler` klasörüne şifrelenmeden yazılır. Ses hiçbir zaman kaydedilmez.
+- **Bellekte kalanlar:** Konuşanları ayırmak için çıkarılan ses izleri, öneriler ve yazdığınız metinler diske yazılmaz.
+- **Klasöre erişim:** Windows'ta bilgisayarın başka hesapları uygulamanın klasörünü açabiliyorsa kurulum erişimi sizinle ve yöneticilerle sınırlar. Mac'te klasörü yalnızca siz açabilirsiniz.
+- **İnternet:** Yalnızca kurulum ve güncelleme için kullanılır; bağlantı yokken uygulama her zamanki gibi çalışır. Kurulum her şeyi bu deponun sürümlerinden indirir; yalnızca NVIDIA kartlı bilgisayarlar NVIDIA'nın kitaplıklarını NVIDIA'nın PyPI'deki paketlerinden alır. Güncelleme denetimi GitHub'daki sürüm listesini okur, sizinle ya da konuşmalarınızla ilgili hiçbir şey göndermez; kapatılamaz.
+- **Teams:** Uygulama Teams'te oturum açmaz ve hiçbir düğmeye basmaz; yalnızca ekrandaki altyazı panelini okur.
 
-## License
+## Lisans
 
-Free to install and use, but not open source: it may not be copied, changed or passed on, see [LICENSE](LICENSE). This repository holds only the finished app under [Releases](https://github.com/lflonn/Suflor/releases), not its source code. The downloaded models and libraries keep their own licenses, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Kurması ve kullanması ücretsizdir, ama açık kaynak değildir: kopyalanamaz, değiştirilemez ve dağıtılamaz. Ayrıntılar [LICENSE](LICENSE) dosyasındadır (İngilizce). Bu depoda kaynak kod yoktur, yalnızca [Sürümler](https://github.com/lflonn/Suflor/releases) sayfasındaki hazır uygulama bulunur. İndirilen modeller ve kitaplıklar kendi lisanslarını korur; bkz. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
