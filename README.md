@@ -1,6 +1,6 @@
 # Suflör
 
-A Windows app that makes international business meetings easier for Turkish-speaking teams. Suflör is Turkish for prompter, the person who whispers lines to an actor on stage.
+A Windows and macOS app that makes international business meetings easier for Turkish-speaking teams. Suflör is Turkish for prompter, the person who whispers lines to an actor on stage.
 
 - **Follow:** shows live Turkish captions for what the other side says, with the speaker's name from Teams, or "Konuşmacı 1", "Konuşmacı 2" (Speaker 1, 2) told apart by voice.
 - **Reply:** suggests short replies in English with their Turkish, and turns the Turkish you type into English you can read aloud.
@@ -14,14 +14,16 @@ The interface is in Turkish. Button names are given below as they appear, with t
 
 | | |
 |---|---|
-| System | Windows 10 or 11, 64-bit. Tested on Windows 11. |
-| Python | 3.14 (64-bit). The setup offers to install it if it is missing. |
+| Windows | 10 or 11, 64-bit. Tested on Windows 11. Uses Python 3.14 (64-bit), which the setup offers to install if it is missing. |
+| macOS (preview) | 14.2 or later, Apple Silicon or Intel, with Python 3.12. Tried only on virtual Macs with recorded speech: **recording the Mac's sound, the microphone and a Teams meeting have not been tried on a real Mac yet.** |
 | Memory | About 3.4 GB RAM on the CPU |
 | Graphics card | Optional. With an NVIDIA card, speech recognition (except Turkish), translation and suggestions run on it and use about 3 GB of its memory. Without one, or if the card fails, the app runs on the CPU. Nothing for the card is downloaded unless there is one that can be used (Maxwell or newer, driver for CUDA 12). |
-| Speaker names | From the live caption panel of the Teams desktop app. Without it speakers are told apart by voice and numbered. |
-| Not supported | macOS, Linux; AMD and Intel graphics acceleration |
+| Speaker names | On Windows from the live caption panel of the Teams desktop app. Without it, and on macOS, speakers are told apart by voice and numbered. |
+| Not supported | Linux; AMD, Intel and Apple graphics acceleration |
 
 ## Setup
+
+### Windows
 
 1. Download `Suflor.exe` from [Releases](https://github.com/lflonn/Suflor/releases/latest) and open it. The file is not signed, so Windows may show a warning: choose **More info > Run anyway**.
 2. Choose a folder and press **Kur** (Install). It downloads about 3 GB and uses about 3 GB on the disk; 5 GB must be free. With an NVIDIA card it downloads about 0.7 GB more and uses about 4 GB. If it is interrupted, it continues where it stopped.
@@ -29,6 +31,24 @@ The interface is in Turkish. Button names are given below as they appear, with t
 No administrator rights are needed. The app goes into the folder you chose, with a shortcut on the desktop and in the Start menu. To uninstall, delete the folder and the shortcuts.
 
 To repair the installation, or after moving the folder, hold **Shift** while opening `Suflör.exe` and press **Onar** (Repair).
+
+### macOS
+
+1. Install Python 3.12 from [python.org](https://www.python.org/downloads/macos/).
+2. Open Terminal and paste this line. It downloads Suflör for your kind of Mac into the folder `Suflor` in your home folder and starts the setup:
+
+   ```bash
+   cd ~ && curl -fLo Suflor.zip "https://github.com/lflonn/Suflor/releases/latest/download/Suflor-mac-$(uname -m).zip" && unzip -q Suflor.zip && rm Suflor.zip && bash Suflor/Suflor.command
+   ```
+
+   The setup downloads about 3 GB and uses about 3 GB on the disk; 5 GB must be free. If it is interrupted, open `Suflor.command` again and it continues.
+3. After **Başlat** (Start), macOS asks to let Terminal record system audio and use the microphone. Allow both. If you refused, change it under *System Settings > Privacy & Security* and open the app again. Without the permission macOS delivers silence instead of an error.
+
+Later, open `Suflor.command` in that folder. Its Terminal window stays open while the app is in use. The app is not signed: if you download the zip file with a browser instead, macOS blocks it.
+
+To repair the installation or after moving the folder, type `bash ~/Suflor/Suflor.command onar` in Terminal. To uninstall, delete the folder.
+
+Differences from Windows: names are never read from Teams, the pronunciation is not shown, everything runs on the CPU, and a Teams window in full screen covers the captions. The shortcuts are Command+Return (suggest) and Command+1, 2, 3 (pick a reply).
 
 ### Updates
 
@@ -41,11 +61,11 @@ The app looks for a new version on GitHub when it opens and every 6 hours while 
 
 Checking cannot be turned off. **Şimdi denetle** (Check now) looks at once, also after the question was postponed.
 
-Your settings, transcripts, terms, `hazir.py`, `cumleler.py` and `sozluk.py` are kept. The downloaded file is compared with the checksum published next to it before it is installed. Version 1.0.0 cannot update itself: open the new `Suflor.exe` and press **Onar**.
+Your settings, transcripts, terms, `hazir.py`, `cumleler.py` and `sozluk.py` are kept. The downloaded file is compared with the checksum published next to it before it is installed. On Windows, version 1.0.0 cannot update itself: open the new `Suflor.exe` and press **Onar**.
 
 ## Use
 
-1. Open Suflör from the desktop shortcut, or `Suflör.exe` in its folder.
+1. Open Suflör from the desktop shortcut, or `Suflör.exe` (on macOS `Suflor.command`) in its folder.
 2. Press **Başlat** (Start). English speech is translated into Turkish; Turkish speech is written as it is.
 3. Type Turkish in the box at the bottom, press **Enter** and read the English aloud. Shift+Enter starts a new line.
 4. When the other side stops talking, three replies in English appear with their Turkish below. Click one (or press Ctrl+1, 2, 3) to see it in large type.
@@ -113,7 +133,7 @@ If Teams gives no name, or the sound comes from somewhere else, the app tells pe
 
 ## Privacy
 
-If the transcript is on, the text of the conversation and the speakers' names are written unencrypted to the `transkriptler` folder on this computer. Audio is never recorded. The voiceprints used to tell speakers apart stay in memory and are never written to disk. Suggestions and typed text stay in memory. The internet is used only for setup and updates. The update check reads the list of versions from GitHub and sends nothing about you or your conversations; it cannot be turned off. The app does not sign in to Teams or press any button in it; it only reads the caption panel on the screen.
+If the transcript is on, the text of the conversation and the speakers' names are written unencrypted to the `transkriptler` folder on this computer. Audio is never recorded. The voiceprints used to tell speakers apart stay in memory and are never written to disk. Suggestions and typed text stay in memory. The internet is used only for setup and updates. The update check reads the list of versions from GitHub and sends nothing about you or your conversations; it cannot be turned off. Without an internet connection the app works as usual. The app does not sign in to Teams or press any button in it; it only reads the caption panel on the screen.
 
 ## License
 

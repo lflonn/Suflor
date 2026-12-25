@@ -27,4 +27,4 @@ The translation models are the OPUS-MT work of the Language Technology Research 
 
 The other packages pinned in `requirements.txt` are dependencies of these libraries; their licenses are listed on their PyPI pages. PyTorch and Transformers (`kurulum/requirements-donusum.txt`) are used only if a ready model is no longer offered and the original has to be converted; they are deleted afterwards.
 
-The compiled modules in `Suflor.exe` contain parts of the [Nuitka](https://nuitka.net) runtime library, Copyright (c) Kay Hayen, used under the Nuitka Runtime Library Exception 1.0 to the GNU AGPL v3.
+The compiled modules in `Suflor.exe` and the `Suflor-mac` packages contain parts of the [Nuitka](https://nuitka.net) runtime library, Copyright (c) Kay Hayen, used under the Nuitka Runtime Library Exception 1.0 to the GNU AGPL v3.
