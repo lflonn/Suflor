@@ -15,7 +15,7 @@ on:
 
 permissions: {}
 
-concurrency: mac-trial
+concurrency: mac-trial-${{ inputs.short }}-${{ github.run_id }}
 
 jobs:
   # Takes seconds, while a Mac can be waited for much longer
