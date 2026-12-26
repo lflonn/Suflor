@@ -12,6 +12,8 @@ The models and libraries below are not part of Suflör, and each one keeps its o
 | [Seda v0.2](https://huggingface.co/atasoglu/seda-v0.2) (atasoglu, Turkish speech recognition, unmodified) | CC BY-SA 4.0 |
 | Silero VAD | MIT |
 | [WeSpeaker](https://github.com/wenet-e2e/wespeaker) CAM++_LM (speaker voiceprints, trained on VoxCeleb, ONNX file from [csukuangfj/speaker-embedding-models](https://huggingface.co/csukuangfj/speaker-embedding-models), unmodified) | CC BY 4.0 |
+| [pyannote segmentation 3.0](https://huggingface.co/pyannote/segmentation-3.0) (who speaks when; CNRS, ONNX file from [csukuangfj](https://huggingface.co/csukuangfj/sherpa-onnx-pyannote-segmentation-3-0), unmodified) | MIT |
+| [ConvTasNet_Libri2Mix_sepclean_16k](https://huggingface.co/JorisCos/ConvTasNet_Libri2Mix_sepclean_16k) (separates two voices; Joris Cosentino, trained with [Asteroid](https://github.com/asteroid-team/asteroid) on Libri2Mix, which is made from the [LibriSpeech](http://www.openslr.org/12) corpus by Vassil Panayotov, CC BY 4.0). The setup converts it to ONNX; the converted file has the same license | CC BY-SA 4.0 |
 
 The translation models are the OPUS-MT work of the Language Technology Research Group at the University of Helsinki. The setup downloads copies in the CTranslate2 format: English to Turkish in int8 from [VoragoStudios](https://huggingface.co/VoragoStudios/gct-opus-mt-tc-big-en-tr-ct2), Turkish to English in float16 from [ooeoeo](https://huggingface.co/ooeoeo/opus-mt-tc-big-tr-en-ct2-float16), which it then converts to int8. Every file is compared with a known SHA-256 checksum.
 
@@ -23,7 +25,7 @@ The translation models are the OPUS-MT work of the Language Technology Research 
 | faster-whisper, CTranslate2, onnxruntime, comtypes | MIT |
 | PyAudioWPatch, sentencepiece, sherpa-onnx | Apache-2.0 |
 | catap, PyObjC, sounddevice (only on macOS) | MIT |
-| NVIDIA cuBLAS and cuDNN (only with an NVIDIA card, the needed files directly from NVIDIA's PyPI packages, unmodified; not in our release) | NVIDIA's own license |
+| NVIDIA cuBLAS and cuDNN (only with an NVIDIA card, the needed files directly from NVIDIA's server or its PyPI packages, unmodified; not in our release) | NVIDIA's own license |
 
 The other packages pinned in `requirements.txt` are dependencies of these libraries; their licenses are listed on their PyPI pages. PyAV, which faster-whisper names as a dependency, is not used or installed.
 

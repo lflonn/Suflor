@@ -51,7 +51,12 @@ Windows'tan farkları: adlar Teams'ten okunmaz, okunuş gösterilmez, her şey i
 
 ### Kaldırma
 
-Uygulamayı kapatın, sonra klasörünü ve kısayollarını silin. Transkriptleriniz de o klasördedir; kalmasını istiyorsanız önce `transkriptler` klasörünü başka bir yere kopyalayın.
+**Ayarlar > Güncelleme > Suflör'ü kaldır** bölümünde **Kaldır…** düğmesine basın. Uygulama kapanır; uygulama, modeller ve kısayollar silinir. Transkriptleriniz, terimleriniz ve ayarlarınız, silinmesini işaretlemediyseniz klasörde kalır; aynı klasöre yeniden kurarsanız geri gelirler. Klasördeki başka dosyalara dokunulmaz.
+
+Uygulama açılmıyorsa:
+
+- **Windows:** *Ayarlar > Uygulamalar > Yüklü uygulamalar* listesinden Suflör'ü kaldırın.
+- **macOS:** Terminal'e `bash ~/Suflor/Suflor.command kaldir` yazın.
 
 Windows'ta kurulumun yüklediği Python bilgisayarda kalır, çünkü başka programlar da kullanıyor olabilir. Gerekmiyorsa *Ayarlar > Uygulamalar* bölümünden kaldırabilirsiniz.
 
@@ -83,13 +88,15 @@ Ayarlarınız, transkriptleriniz, terimleriniz ve `hazir.py`, `cumleler.py`, `so
 - Sık sorulan toplantı sorularının (tanışma, buraya kadar soru var mı, ekran paylaşımı, uygun saat) hazır cevapları vardır. Bunları `app\hazir.py` dosyasından değiştirebilirsiniz.
 - Eski bir altyazıya tıklayınca ona uygun öneriler gelir. Son 100 altyazıya geri kaydırabilirsiniz.
 - **Otomatik öneri** anahtarı kendiliğinden gelen önerileri açıp kapatır. **Cevap öner** (Ctrl+Space) iki durumda da çalışır.
+- Önerilerin üstündeki **Gizle**, pencerenin tamamını altyazılara bırakır; üst sıradaki **Öneriler** geri getirir. Gizliyken öneri hazırlanmaz. Seçiminiz hatırlanır; **Ayarlar > Altyazı** bölümünde de bulunur.
 - Her öneriyi hem listede hem büyük yazıyla okurken kısaltabilir (**Kısalt**), kibarlaştırabilir (**Kibarlaştır**) ya da değiştirebilirsiniz (**Başka öner**).
 - **Biraz düşüneyim** gibi zaman kazandıran hazır cümleler (F1-F6) hemen açılır. Bunları `app\cumleler.py` dosyasından değiştirebilirsiniz.
 - Windows'un İngilizce (ABD) sesi yüklüyse büyük İngilizcenin altında yaklaşık Türkçe okunuşu da yazar.
 
 ### Altyazılar
 
-- **Ayarlar > Performans > Altyazılar nasıl gelsin?** altyazının ne zaman çıkacağını belirler. **Performans** (varsayılan) altyazıyı kişi duraklayınca yazar. **Anlık** ise kişi konuşurken soluk renkle yazar, söz bitince düzeltir. O zamana kadar metin değişebilir ya da yanlış olabilir. Anlık, işlemciyi ve pili daha çok kullanır, öneriler de daha geç gelebilir.
+- **Ayarlar > Performans > Altyazılar nasıl gelsin?** altyazının ne zaman çıkacağını belirler. **Performans** (varsayılan) altyazıyı kişi duraklayınca yazar. **Anlık** ise İngilizceyi kişi konuşurken yazar, duraklayınca Türkçesini ekler; uzun konuşmalarda biten cümleleri daha erken çevirir. O zamana kadar metin değişebilir ya da yanlış olabilir. Anlık, işlemciyi ve pili daha çok kullanır, öneriler de daha geç gelebilir.
+- Bir duraklama İngilizce cümleyi bölerse ilk parça hemen çevrilir. Cümle devam edince aynı altyazının yerine cümlenin tamamının çevirisi gelir.
 - **Ayarlar > Altyazı > Yazı boyutu** altyazıları ve büyük İngilizceyi büyütüp küçültür.
 - **Küçült**, yalnızca son altyazıyı ve önerileri gösteren küçük bir pencere bırakır.
 - Sol üstteki dört çubuk dinlerken yeşildir. Konuşma duyulunca sarıya dönüp hareket eder, sorun olunca mercan rengi olur.
@@ -104,7 +111,7 @@ Doğru duyulmasını ve çevrilmesini istediğiniz adları ve terimleri **Ayarla
 | `switch` | Doğru duyulur ve çeviride olduğu gibi kalır |
 | `firewall = güvenlik duvarı` | Çeviride sizin karşılığınız kullanılır |
 
-Yaklaşık 320 ağ ve ağ güvenliği terimi hazır gelir (`terimler-ag-guvenligi.txt`). Aynı pencerede, kendi terimlerinizin (**Sizin**) yanındaki **Ağ güvenliği** sekmesinde listelenir ve aranabilir. Hazır bir çeviriyi değiştirmek için terimi seçin, düzeltin ve **Ekle**'ye basın. İlk 40 teriminiz konuşma tanımaya ipucu olarak verilir. Yanlış çevrilen genel sözcükler için `app\sozluk.py` dosyasını kullanın.
+Yaklaşık 320 ağ ve ağ güvenliği terimi hazır gelir (`terimler-ag-guvenligi.txt`). Aynı pencerede, kendi terimlerinizin (**Sizin**) yanındaki **Ağ güvenliği** sekmesinde listelenir ve aranabilir. Hazır bir çeviriyi değiştirmek için terimi seçin, düzeltin ve **Ekle**'ye basın. İlk 40 teriminiz konuşma tanımaya ipucu olarak verilir. Fortinet gibi yaklaşık 45 üretici ve ürün adının sık görülen yanlış yazımları kendiliğinden düzeltilir. Yanlış çevrilen genel sözcükler için `app\sozluk.py` dosyasını kullanın.
 
 ### Transkript ve özet
 
@@ -124,7 +131,7 @@ Teams ad vermezse ya da ses başka bir yerden geliyorsa uygulama kişileri sesin
 - Teams paneli açıkken bir altyazı, numara almadan önce Teams'teki adı en fazla 6 saniye bekler.
 - Teams bir sesin adını iki kez verdiyse, Teams'in kaçırdığı altyazılarda da o ad kullanılır.
 - Daha önce duyulmamış bir sesten gelen "Okay." gibi çok kısa sözler adsız kalır.
-- Benzer sesler karışabilir. İki kişi arada duraklama olmadan konuşursa ikisi tek altyazıda, tek adla yer alır.
+- İki kişi aynı anda konuşursa sözleri ayrılır ve her birine ayrı altyazı yazılır. Benzer sesler karışabilir; ayrılamazlarsa ikisi tek altyazıda, tek adla yer alır.
 - **Durdur**'dan 30 dakikadan uzun süre sonra **Başlat**'a basarsanız ya da uygulamayı yeniden açarsanız numaralar 1'den başlar.
 
 ### Sorun giderme
@@ -138,7 +145,7 @@ Teams ad vermezse ya da ses başka bir yerden geliyorsa uygulama kişileri sesin
 ## Bilinen sınırlar
 
 - Yalnızca Teams'i değil, bilgisayarın çaldığı her sesi duyar.
-- Kesintisiz konuşma en geç 8 saniyede bir bölünür. **Performans** seçiliyken altyazı ancak o zaman çıkar; **Anlık** seçiliyken sözler daha erken görünür.
+- Kesintisiz konuşma en geç 8 saniyede bir bölünür. **Performans** seçiliyken altyazı ancak o zaman çıkar; **Anlık** seçiliyken İngilizcesi daha erken görünür.
 - Aksan, gürültü ve üst üste konuşma hataları artırır. İngilizce ve Türkçe dışındaki diller İngilizce üzerinden çevrilir ve sonuç daha zayıftır.
 - Öneriler küçük bir yerel modelden gelir; yanlış ya da yersiz olabilir. Söylemeden önce Türkçesini okuyun.
 
@@ -147,7 +154,7 @@ Teams ad vermezse ya da ses başka bir yerden geliyorsa uygulama kişileri sesin
 - **Kayıt:** Transkript açıksa konuşmanın metni ve konuşanların adları bu bilgisayardaki `transkriptler` klasörüne şifrelenmeden yazılır. Ses hiçbir zaman kaydedilmez.
 - **Bellekte kalanlar:** Konuşanları ayırmak için çıkarılan ses izleri, öneriler ve yazdığınız metinler diske yazılmaz.
 - **Klasöre erişim:** Windows'ta bilgisayarın başka hesapları uygulamanın klasörünü açabiliyorsa kurulum erişimi sizinle ve yöneticilerle sınırlar. Mac'te klasörü yalnızca siz açabilirsiniz.
-- **İnternet:** Yalnızca kurulum ve güncelleme için kullanılır; bağlantı yokken uygulama her zamanki gibi çalışır. Kurulum her şeyi bu deponun sürümlerinden indirir; yalnızca NVIDIA kartlı bilgisayarlar NVIDIA'nın kitaplıklarını NVIDIA'nın PyPI'deki paketlerinden alır. Güncelleme denetimi GitHub'daki sürüm listesini okur, sizinle ya da konuşmalarınızla ilgili hiçbir şey göndermez; kapatılamaz.
+- **İnternet:** Yalnızca kurulum ve güncelleme için kullanılır; bağlantı yokken uygulama her zamanki gibi çalışır. Kurulum her şeyi bu deponun sürümlerinden indirir; yalnızca NVIDIA kartlı bilgisayarlar NVIDIA'nın kitaplıklarını NVIDIA'nın kendi sunucusundan ya da PyPI'deki paketlerinden alır. Güncelleme denetimi GitHub'daki sürüm listesini okur, sizinle ya da konuşmalarınızla ilgili hiçbir şey göndermez; kapatılamaz.
 - **Teams:** Uygulama Teams'te oturum açmaz ve hiçbir düğmeye basmaz; yalnızca ekrandaki altyazı panelini okur.
 
 ## Lisans
