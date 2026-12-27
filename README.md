@@ -16,7 +16,7 @@ Her şey kendi bilgisayarınızda çalışır; toplantının sesi ve metni bilgi
 | macOS (ön sürüm) | 14.2 veya sonrası, Apple Silicon ya da Intel. Yalnızca sanal Mac'lerde, kayıtlı konuşmalarla denendi: **Mac'in sesini kaydetme, mikrofon ve Teams toplantısı henüz gerçek bir Mac'te denenmedi.** |
 | Bellek | İşlemciyle çalışırken yaklaşık 3,4 GB RAM |
 | Ekran kartı | Şart değil. NVIDIA kart varsa konuşma tanıma (Türkçe hariç), çeviri ve öneriler kartta çalışır ve kart belleğinin yaklaşık 3 GB'ını kullanır. Kart yoksa ya da çalışmazsa uygulama işlemciyi kullanır. Kart için gereken dosyalar yalnızca uygun bir kart varsa indirilir (Maxwell veya daha yeni, CUDA 12 destekleyen sürücü). |
-| Konuşan adları | Windows'ta Teams masaüstü uygulamasının canlı altyazı panelinden okunur. Panel yoksa ve macOS'ta kişiler sesinden ayrılıp numaralanır. |
+| Konuşan adları | Teams masaüstü uygulamasının canlı altyazı panelinden okunur. macOS bunun için bir kez izin ister; Mac'te gerçek bir toplantıda henüz denenmedi. Panel ya da izin yoksa kişiler sesinden ayrılıp numaralanır. |
 | Desteklenmeyen | Linux; AMD, Intel ve Apple ekran kartıyla hızlandırma |
 
 <a id="setup"></a>
@@ -47,7 +47,7 @@ Kurulum masaüstüne `Suflor` adlı bir kısayol koyar; macOS, Terminal'in masa�
 
 Kurulumu onarmak için ya da klasörü taşıdıktan sonra Terminal'e `bash ~/Suflor/Suflor.command onar` yazın.
 
-Windows'tan farkları: adlar Teams'ten okunmaz, okunuş gösterilmez, her şey işlemcide çalışır ve tam ekran Teams penceresi altyazıların üstünü örter. Kısayollar Command+Return (cevap öner) ve Command+1, 2, 3 (cevap seç) tuşlarıdır.
+Windows'tan farkları: okunuş gösterilmez, her şey işlemcide çalışır ve tam ekran Teams penceresi altyazıların üstünü örter. Kısayollar Command+Return (cevap öner) ve Command+1, 2, 3 (cevap seç) tuşlarıdır.
 
 ### Kaldırma
 
@@ -128,6 +128,8 @@ Yaklaşık 320 ağ ve ağ güvenliği terimi hazır gelir (`terimler-ag-guvenlig
 ### Konuşan adları
 
 Teams toplantısında canlı altyazıları açın (**Diğer > Altyazılar**, İngilizce Teams'te **More > Captions**). Uygulama adı o panelden okur, bu yüzden panel toplantı penceresinde görünür kalmalıdır.
+
+**Mac'te** bunun için bir kez izin vermeniz gerekir: **Ayarlar > Altyazı > Adları Teams'ten oku** satırında **İzin ver…**'e basın ve açılan sayfada Terminal'e izin verin. macOS 27.3 ve sonrasında **Uygulamaları Seç** ile yalnızca Teams'i seçebilirsiniz. macOS bu izni okuma ve denetleme diye ayırmaz; Suflör yalnızca altyazı panelini okur, hiçbir düğmeye basmaz. İzin vermek zorunlu değildir.
 
 Teams ad vermezse ya da ses başka bir yerden geliyorsa uygulama kişileri sesinden ayırır ve ortaya çıkış sırasına göre **Konuşmacı 1**, **Konuşmacı 2** diye yazar.
 
