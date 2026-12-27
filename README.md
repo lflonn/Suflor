@@ -51,7 +51,7 @@ Windows'tan farkları: adlar Teams'ten okunmaz, okunuş gösterilmez, her şey i
 
 ### Kaldırma
 
-**Ayarlar > Güncelleme > Suflör'ü kaldır** bölümünde **Kaldır…** düğmesine basın. Uygulama kapanır; uygulama, modeller ve kısayollar silinir. Transkriptleriniz, terimleriniz ve ayarlarınız, silinmesini işaretlemediyseniz klasörde kalır; aynı klasöre yeniden kurarsanız geri gelirler. Klasördeki başka dosyalara dokunulmaz.
+**Ayarlar > Güncelleme > Suflör'ü kaldır** bölümünde **Kaldır…** düğmesine basın. Uygulama kapanır; uygulama, modeller ve kısayollar silinir. Transkriptleriniz, terimleriniz ve ayarlarınız, silinmesini işaretlemediyseniz klasörde kalır; aynı klasöre yeniden kurarsanız geri gelirler. Şifreli transkriptleri Suflör olmadan okumak için kaldırmadan önce metin olarak kaydedin. Klasördeki başka dosyalara dokunulmaz.
 
 Uygulama açılmıyorsa:
 
@@ -115,7 +115,10 @@ Yaklaşık 320 ağ ve ağ güvenliği terimi hazır gelir (`terimler-ag-guvenlig
 
 ### Transkript ve özet
 
-- Konuşmalar saat, konuşan, Türkçesi ve İngilizce aslıyla `transkriptler` klasöründeki metin dosyalarına yazılır. **Ayarlar > Transkript > Kayıtlı toplantılar** bunları uygulamada açar.
+- Konuşmalar saat, konuşan, Türkçesi ve İngilizce aslıyla `transkriptler` klasörüne **şifreli** yazılır; yalnızca sizin bilgisayar hesabınız açabilir, parola gerekmez. **Ayarlar > Transkript > Kayıtlı toplantılar** bunları uygulamada açar.
+- Aynı pencerede bütün toplantılarda arayabilir, bir toplantıyı silebilir ya da **Kaydet…** ile şifresiz metin dosyası olarak çıkarabilirsiniz. **Eski kayıtları sil** ayarı 30 ya da 90 günden eski toplantıları kendiliğinden siler; başta kapalıdır.
+- **Windows'u yeniden kurarsanız, hesabınız silinirse ya da dosyaları başka bir bilgisayara taşırsanız şifreli kayıtlar açılamaz.** Önce **Ayarlar > Transkript > Metin olarak kaydet…** ile kopyalarını alın.
+- Önceki sürümlerin şifresiz kayıtları okunmaya devam eder. Aynı bölümdeki **Eskileri şifrele** onları da şifreler.
 - Kendi sözleriniz mikrofondan tanınır ve **Ben** diye yazılır. Mikrofon **Başlat** ile açılır, **Durdur** ile kapanır. **Teams'te sesinizi kapatmak mikrofonu durdurmaz.** Transkript de mikrofon da **Ayarlar > Transkript** bölümünden kapatılabilir.
 - **★ Önemli** (F8), son altyazıyı ya da tıkladığınız altyazıyı yıldızlar.
 - **Özetle**, **Durdur**'dan sonra özet yazar. Özeti transkriptle karşılaştırın: küçük yerel model bazı şeyleri atlayabilir ya da yanlış anlayabilir. Yıldızlı cümleler özete değiştirilmeden girer.
@@ -136,6 +139,8 @@ Teams ad vermezse ya da ses başka bir yerden geliyorsa uygulama kişileri sesin
 
 ### Sorun giderme
 
+**Ayarlar > Yardım** bölümünde başlangıç rehberi, kısa bir yardım ve **Sorun bildir** bulunur. Sorun bildir, sürümünüzü, seçimlerinizi ve son hataları bir metinde toplar; hiçbir şeyi kendiliğinden göndermez. Metni okuyup kopyalar, isterseniz [buradan](https://github.com/lflonn/Suflor/issues) iletirsiniz (herkes görür, GitHub üyeliği ister). Kurulum yarıda kalırsa aynı düğme kurulum penceresinde çıkar; macOS'ta metin `Suflor/kurulum-sorunu.txt` dosyasına yazılır.
+
 - **Altyazı gelmiyor:** Teams'te *Ayarlar > Cihazlar > Hoparlör* bölümüne bakın ve uygulamadaki ses çıkışı listesinden aynı cihazı seçin.
 - **Dil yanlış algılanıyor:** Sol üstte, duyulan dili gösteren menüyü açıp **İngilizce** ya da **Türkçe**'yi seçin.
 - **Ekran kartı ile işlemci arasında geçiş:** **Ayarlar > Performans** bölümünden **Ekran kartı** ya da **İşlemci**'yi seçin. Geçiş birkaç saniye sürer, bu sırada altyazılar devam eder ve seçiminiz hatırlanır. Öneriler işlemcide daha yavaştır. `SUFLOR_ISLEMCI=1` ortam değişkeni işlemciyi zorunlu kılar.
@@ -151,7 +156,8 @@ Teams ad vermezse ya da ses başka bir yerden geliyorsa uygulama kişileri sesin
 
 ## Gizlilik
 
-- **Kayıt:** Transkript açıksa konuşmanın metni ve konuşanların adları bu bilgisayardaki `transkriptler` klasörüne şifrelenmeden yazılır. Ses hiçbir zaman kaydedilmez.
+- **Kayıt:** Transkript açıksa konuşmanın metni ve konuşanların adları bu bilgisayardaki `transkriptler` klasörüne şifreli yazılır. Şifre bilgisayar hesabınıza bağlıdır: dosyayı kopyalayan ya da bilgisayarı başka hesapla açan okuyamaz, ama sizin hesabınızda çalışan bir program okuyabilir. Ses hiçbir zaman kaydedilmez.
+- **Hata kaydı:** Sorunlar `hata.log` dosyasına yazılır: zaman, hatanın türü ve programın neresinde olduğu. Konuşmalar, adlar ve klasör yolları yazılmaz; dosya bilgisayarınızdan çıkmaz.
 - **Bellekte kalanlar:** Konuşanları ayırmak için çıkarılan ses izleri, öneriler ve yazdığınız metinler diske yazılmaz.
 - **Klasöre erişim:** Windows'ta bilgisayarın başka hesapları uygulamanın klasörünü açabiliyorsa kurulum erişimi sizinle ve yöneticilerle sınırlar. Mac'te klasörü yalnızca siz açabilirsiniz.
 - **İnternet:** Yalnızca kurulum ve güncelleme için kullanılır; bağlantı yokken uygulama her zamanki gibi çalışır. Kurulum her şeyi bu deponun sürümlerinden indirir; yalnızca NVIDIA kartlı bilgisayarlar NVIDIA'nın kitaplıklarını NVIDIA'nın kendi sunucusundan ya da PyPI'deki paketlerinden alır. Güncelleme denetimi GitHub'daki sürüm listesini okur, sizinle ya da konuşmalarınızla ilgili hiçbir şey göndermez; kapatılamaz.
